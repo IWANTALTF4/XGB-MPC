@@ -1,0 +1,305 @@
+{
+  "main": {
+    "algorithms": [
+      "XGB_MPC",
+      "SGBoost+",
+      "EzBoost",
+      "SGBoost"
+    ],
+    "bandwidths": [
+      20.0
+    ],
+    "bins": 16,
+    "capacity_gate_suite": null,
+    "ckks_scale_bits": 48,
+    "compact_report": true,
+    "datasets": [
+      "bank",
+      "credit",
+      "susy"
+    ],
+    "default_parties": 4,
+    "depth_definition": "paper_levels",
+    "depth_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fixed_active_features": true,
+    "fixed_depth": 3,
+    "fixed_trees": 6,
+    "histogram_layout": "layer",
+    "job_cpus": 8,
+    "latency_ms": 30.0,
+    "memory_limit_gib": 36.0,
+    "parties": [
+      2,
+      3,
+      4
+    ],
+    "passive_parties": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "repeats": 1,
+    "retain_native_inputs": false,
+    "reuse_partitions": [],
+    "seed": 42,
+    "skip_susy_for": [],
+    "suite_name": "main",
+    "susy_train_rows": 1000000,
+    "timeout": 86400.0,
+    "tree_curve_mode": "cumulative",
+    "tree_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wire_codec": "bits"
+  },
+  "sgboost": {
+    "algorithms": [
+      "SGBoost"
+    ],
+    "bandwidths": [
+      20.0
+    ],
+    "bins": 16,
+    "capacity_gate_suite": null,
+    "ckks_scale_bits": 48,
+    "compact_report": true,
+    "datasets": [
+      "bank",
+      "credit"
+    ],
+    "default_parties": 4,
+    "depth_definition": "paper_levels",
+    "depth_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fixed_active_features": true,
+    "fixed_depth": 3,
+    "fixed_trees": 6,
+    "histogram_layout": "layer",
+    "job_cpus": 8,
+    "latency_ms": 30.0,
+    "memory_limit_gib": 36.0,
+    "parties": [
+      2,
+      3,
+      4
+    ],
+    "passive_parties": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "repeats": 1,
+    "retain_native_inputs": false,
+    "reuse_partitions": [
+      "artifacts/revision/main/partitions"
+    ],
+    "seed": 42,
+    "skip_susy_for": [],
+    "suite_name": "sgboost",
+    "susy_train_rows": 1000000,
+    "timeout": 86400.0,
+    "tree_curve_mode": "cumulative",
+    "tree_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wire_codec": "bits"
+  },
+  "ablation": {
+    "algorithms": [
+      "XGB_MPC"
+    ],
+    "bandwidths": [
+      20.0
+    ],
+    "bins": 16,
+    "capacity_gate_suite": null,
+    "ckks_scale_bits": 48,
+    "compact_report": false,
+    "datasets": [
+      "bank",
+      "credit"
+    ],
+    "default_parties": 4,
+    "depth_definition": "paper_levels",
+    "depth_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fixed_active_features": true,
+    "fixed_depth": 3,
+    "fixed_trees": 6,
+    "histogram_layout": "layer",
+    "job_cpus": 8,
+    "latency_ms": 30.0,
+    "memory_limit_gib": 36.0,
+    "parties": [
+      2,
+      3,
+      4
+    ],
+    "passive_parties": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "repeats": 1,
+    "retain_native_inputs": false,
+    "reuse_partitions": [
+      "artifacts/revision/main/partitions"
+    ],
+    "seed": 42,
+    "skip_susy_for": [],
+    "suite_name": "ablation",
+    "susy_train_rows": 1000000,
+    "timeout": 86400.0,
+    "tree_curve_mode": "cumulative",
+    "tree_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wire_codec": "bits"
+  },
+  "credit": {
+    "exclude_reference": true,
+    "algorithms": [
+      "XGB_MPC"
+    ],
+    "bandwidths": [
+      20.0
+    ],
+    "bins": 16,
+    "capacity_gate_suite": null,
+    "ckks_scale_bits": 48,
+    "compact_report": false,
+    "datasets": [
+      "credit"
+    ],
+    "default_parties": 4,
+    "depth_definition": "paper_levels",
+    "depth_values": [
+      6
+    ],
+    "fixed_active_features": true,
+    "fixed_depth": 3,
+    "fixed_trees": 6,
+    "histogram_layout": "layer",
+    "job_cpus": 8,
+    "latency_ms": 30.0,
+    "memory_limit_gib": 36.0,
+    "parties": [
+      2,
+      3,
+      4
+    ],
+    "passive_parties": [
+      1
+    ],
+    "repeats": 3,
+    "retain_native_inputs": false,
+    "reuse_partitions": [
+      "artifacts/revision/main/partitions"
+    ],
+    "seed": 42,
+    "skip_susy_for": [],
+    "suite_name": "credit",
+    "susy_train_rows": 1000000,
+    "timeout": 86400.0,
+    "tree_curve_mode": "cumulative",
+    "tree_values": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wire_codec": "bits"
+  },
+  "susy500": {
+    "algorithms": [
+      "XGB_MPC"
+    ],
+    "bandwidths": [
+      100.0
+    ],
+    "bins": 16,
+    "capacity_gate_suite": null,
+    "ckks_scale_bits": 48,
+    "compact_report": true,
+    "datasets": [
+      "susy"
+    ],
+    "default_parties": 4,
+    "depth_definition": "paper_levels",
+    "depth_values": [
+      4
+    ],
+    "fixed_active_features": true,
+    "fixed_depth": 4,
+    "fixed_trees": 500,
+    "histogram_layout": "layer",
+    "job_cpus": 8,
+    "latency_ms": 10.0,
+    "memory_limit_gib": 36.0,
+    "parties": [
+      2,
+      3,
+      4
+    ],
+    "passive_parties": [
+      3
+    ],
+    "repeats": 1,
+    "retain_native_inputs": false,
+    "reuse_partitions": [
+      "artifacts/revision/main/partitions"
+    ],
+    "seed": 42,
+    "skip_susy_for": [],
+    "suite_name": "susy500",
+    "susy_train_rows": 1000000,
+    "timeout": 86400.0,
+    "tree_curve_mode": "cumulative",
+    "tree_values": [
+      6,
+      10,
+      50,
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "wire_codec": "bits"
+  }
+}

@@ -1,0 +1,110 @@
+package utils;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+
+public class utils {
+    public static final BigDecimal SCALE = new BigDecimal("1000");
+
+    public static BigInteger doubleToScaledInteger(double d, BigDecimal scale) {
+        return new BigInteger(String.valueOf((int)(d * (double)scale.intValue())));
+    }
+
+    public static double scaledIntegerToDouble(BigInteger bi, BigDecimal scale) {
+        return new BigDecimal(bi).divide(scale).doubleValue();
+    }
+
+    public static void closeSocketClient(Socket socket) throws IOException {
+        socket.shutdownInput();
+        socket.shutdownOutput();
+        socket.close();
+    }
+
+    public static void closeSocketServer(Socket socket) throws IOException {
+        InputStream inputStream = socket.getInputStream();
+        byte[] buf = new byte[1024];
+        while (inputStream.read(buf) != -1) {
+            System.out.println(new String(buf));
+        }
+        socket.shutdownInput();
+        socket.shutdownOutput();
+        socket.close();
+        System.out.println("\u5173\u95ed\u8fde\u63a5:" + socket.getPort());
+    }
+
+    public static List<Double> countNumber(double[] data) {
+        TreeSet<Double> set = new TreeSet<Double>();
+        for (int i = 0; i < data.length; ++i) {
+            set.add(data[i]);
+        }
+        ArrayList<Double> list = new ArrayList<Double>(set);
+        return list;
+    }
+
+    public static Integer[] sort(final double[] arr) {
+        Integer[] index = new Integer[arr.length];
+        for (int i = 0; i < arr.length; ++i) {
+            index[i] = i;
+        }
+        Arrays.sort(index, new Comparator<Integer>(){
+
+            @Override
+            public int compare(Integer o1, Integer o2) {
+                if (arr[o1] > arr[o2]) {
+                    return 1;
+                }
+                if (arr[o1] < arr[o2]) {
+                    return -1;
+                }
+                return 0;
+            }
+        });
+        Integer[] a = new Integer[index.length];
+        for (int i = 0; i < index.length; ++i) {
+            a[index[i].intValue()] = i;
+        }
+        return a;
+    }
+
+    public static Map<String[], double[][]> readDataFromFile(int dataNums, int dataDims, String pathName) {
+        double[][] dataSets = new double[dataNums][dataDims];
+        String[] dataTags = new String[dataDims];
+        HashMap<String[], double[][]> map = new HashMap<String[], double[][]>();
+        File csv = new File(pathName);
+        try {
+            BufferedReader textFile = new BufferedReader(new FileReader(csv));
+            String lineDta = "";
+            lineDta = textFile.readLine();
+            dataTags = lineDta.split(",");
+            for (int index = 0; index < dataNums; ++index) {
+                lineDta = textFile.readLine();
+                String[] arr = lineDta.split(",");
+                for (int j = 0; j < dataDims; ++j) {
+                    dataSets[index][j] = Double.parseDouble(arr[j]);
+                }
+            }
+        }
+        catch (FileNotFoundException e) {
+            System.out.println("\u6ca1\u6709\u627e\u5230\u6307\u5b9a\u6587\u4ef6");
+        }
+        catch (IOException e) {
+            System.out.println("\u6587\u4ef6\u8bfb\u5199\u51fa\u9519");
+        }
+        map.put(dataTags, dataSets);
+        return map;
+    }
+}

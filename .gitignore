@@ -1,0 +1,10 @@
+/data/raw/SUSY.csv.gz
+/data/raw/susy_*
+/artifacts/
+/housing/build/
+/.venv*/
+__pycache__/
+*.pyc
+*.class
+*.log
+.DS_Store

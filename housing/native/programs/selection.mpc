@@ -1,0 +1,19 @@
+from Compiler.types import sint
+from Compiler.library import print_ln_to, tree_reduce
+
+n, c = (int(x) for x in program.args[1:3])
+left = sint.get_input_from(1, size=n*c)
+right = sint.get_input_from(2, size=n*c)
+threshold = sint.get_input_from(0, size=n)
+
+def choose(a, b):
+
+    greater = a[1].less_than(b[1], bit_length=128)
+    return greater.if_else(b[0], a[0]), greater.if_else(b[1], a[1])
+
+for i in range(n):
+    scores = [left[i*c+j] + right[i*c+j] for j in range(c)]
+    pos, maximum = tree_reduce(choose, list(enumerate(scores)))
+    split = threshold[i].less_than(maximum, bit_length=128)
+    winner = split.if_else(pos, sint(-1))
+    print_ln_to(0, 'RESULT %s %s', i, winner.reveal_to(0))

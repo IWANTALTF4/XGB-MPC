@@ -1,0 +1,100 @@
+{
+  "parties": 4,
+  "active": 3,
+  "train_rows": 16512,
+  "test_rows": 4128,
+  "features": 8,
+  "preprocessing": {
+    "dataset": "california_housing",
+    "scaling": "none"
+  },
+  "source_sha256": "0d7e3e86e08673697bb067e44aa73204a0137adc4c07ff1a3d2ecbc94dc1fd14",
+  "parameters": {
+    "trees": 100,
+    "depth": 3,
+    "bins": 16,
+    "min_leaf": 1,
+    "learning_rate": 0.3,
+    "reg_lambda": 1.0,
+    "gamma": 0.0,
+    "seed": 42,
+    "scale": 1000
+  },
+  "mpc_addresses": [
+    "127.0.0.1:44400",
+    "127.0.0.1:44401",
+    "127.0.0.1:44402",
+    "127.0.0.1:44403"
+  ],
+  "active_address": [
+    "127.0.0.1",
+    44420
+  ],
+  "cloud_address": [
+    "127.0.0.1",
+    44421
+  ],
+  "bfv_plain_modulus": 1099511480321,
+  "bfv_poly_degree": 8192,
+  "xgb_mpc": {
+    "backend": "ckks",
+    "server1_address": [
+      "127.0.0.1",
+      44430
+    ],
+    "server2_address": [
+      "127.0.0.1",
+      44431
+    ],
+    "poly_modulus_degree": 8192,
+    "coeff_mod_bit_sizes": [
+      60,
+      48,
+      48
+    ],
+    "global_scale": 281474976710656,
+    "ciphertext_packing": "packed",
+    "native_histogram_layout": "layer",
+    "real_fraction_bits": 24,
+    "real_mask_bits": 56,
+    "native_split_selection": "direct",
+    "native_wire_codec": "bits"
+  },
+  "sgboost": {
+    "organizer_address": [
+      "127.0.0.1",
+      44440
+    ],
+    "csp_address": [
+      "127.0.0.1",
+      44441
+    ],
+    "fe_security_param": 2048,
+    "she_k0": 1024,
+    "she_k1": 50,
+    "she_k2": 200,
+    "max_gh": 100
+  },
+  "ezboost": {
+    "server1_address": [
+      "127.0.0.1",
+      44450
+    ],
+    "server2_address": [
+      "127.0.0.1",
+      44451
+    ],
+    "mpc_address": [
+      "127.0.0.1",
+      44452
+    ],
+    "active_address": [
+      "127.0.0.1",
+      44453
+    ]
+  },
+  "partitioning": {
+    "active_feature_count": 2
+  },
+  "objective": "reg:squarederror"
+}
